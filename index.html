@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b12">
+<title>AimLockSuper Ver 1</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -15%,#354354,#111722 40%,#07090e 78%);color:#f5f8ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#d9f4ff 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:83px 91px,137px 151px;background-position:0 0,38px 54px;opacity:.25;animation:stars 18s linear infinite}
+body:after{content:"";position:fixed;inset:-50%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 80%,#8adfff0b 86%,transparent 93%);animation:spin 28s linear infinite}
+@keyframes stars{to{background-position:83px 91px,-99px -97px}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes glow{50%{box-shadow:0 0 35px #8fe5ff35,0 20px 70px #0009}}
+@keyframes scan{0%{transform:translateY(-130%)}100%{transform:translateY(240%)}}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+button,input{font:inherit}
+.hidden{display:none!important}
+.by{position:fixed;top:14px;left:15px;z-index:8;font-size:11px;letter-spacing:2px;color:#bfeeff;font-weight:900;text-shadow:0 0 14px #8fe5ff}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:65px 20px 25px;position:relative;z-index:2}
+.login{width:min(100%,390px);padding:30px 24px;border:1px solid #ffffff28;border-radius:30px;background:linear-gradient(145deg,#293342ed,#0c111bf5);backdrop-filter:blur(20px);text-align:center;box-shadow:0 20px 80px #000b;animation:glow 5s ease-in-out infinite,pop .7s ease both;position:relative;overflow:hidden}
+.login:before{content:"";position:absolute;left:0;right:0;height:50%;top:0;background:linear-gradient(transparent,#c4f1ff16,transparent);animation:scan 4s linear infinite;pointer-events:none}
+.welcome-title{font-size:17px;line-height:1.45;font-weight:950;color:#f4fbff;margin:0 auto 20px;text-shadow:0 0 18px #9cdef566;max-width:290px;animation:pop .8s ease both}
+.logo{width:72px;height:72px;border-radius:23px;margin:0 auto 17px;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#91a9bf);color:#10151d;font-size:26px;font-weight:1000;box-shadow:0 0 35px #bceeff66;animation:float 4s ease-in-out infinite}
+h1{font-size:28px;letter-spacing:-1px;margin:0}
+.sub{font-size:10px;letter-spacing:2px;color:#aebdce;margin:9px 0 25px}
+.field{text-align:left;margin:14px 0}
+.field label{font-size:11px;color:#c0cad7;letter-spacing:1px;display:block;margin:0 0 8px 4px}
+.field input{width:100%;border:1px solid #ffffff24;border-radius:14px;padding:15px;background:#090e16;color:white;outline:none}
+.field input:focus{border-color:#bceeff;box-shadow:0 0 0 3px #9ce3ff20}
+.primary{border:0;border-radius:15px;padding:15px 18px;background:linear-gradient(100deg,#fff,#a9d4e9,#fff);background-size:200% 100%;color:#10151d;font-weight:950;box-shadow:0 8px 28px #bceeff25;animation:shine 4s linear infinite}
+.login .primary{width:100%;margin-top:10px}
+.error{min-height:18px;color:#ff929c;font-size:12px;margin-top:10px}
+.app{max-width:780px;margin:auto;padding:20px 15px 38px;position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 22px}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:950}
+.mini-logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#f5f7fa,#697f98);color:#101319;display:grid;place-items:center;font-weight:950;box-shadow:0 0 25px #b9eaff35}
+.round{width:45px;height:45px;border-radius:50%;border:1px solid #ffffff25;background:#ffffff0c;color:#fff;font-size:19px}
+.hero{position:relative;overflow:hidden;padding:20px;border:1px solid #ffffff20;border-radius:25px;background:linear-gradient(115deg,#242f40e8,#101722e8);margin-bottom:16px}
+.hero:after{content:"";position:absolute;left:0;right:0;height:50%;top:0;background:linear-gradient(transparent,#c5efff18,transparent);animation:scan 5s linear infinite}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#b4c8d8}
+.hero h2{font-size:30px;margin:6px 0}
+.live{font-size:11px;color:#c5f4df;border:1px solid #8de6c044;background:#8de6c011;padding:8px 10px;border-radius:30px}
+.live i{display:inline-block;width:7px;height:7px;background:#8fe3bd;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #8fe3bd;animation:blink 1.3s infinite}
+@keyframes blink{50%{opacity:.25}}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.tab{border:1px solid #ffffff20;border-radius:16px;padding:12px 5px;background:#ffffff08;color:#bfc5d0;font-weight:800;font-size:12px}
+.tab span{display:block;font-size:20px;margin-bottom:4px}
+.tab.active{color:#10151b;background:linear-gradient(140deg,#f8fbff,#a9c8dc);box-shadow:0 0 24px #a8e8ff35}
+.title-row{display:flex;align-items:end;justify-content:space-between;margin:22px 4px 12px}
+.title-row h3{font-size:23px;margin:0}
+.muted{font-size:11px;color:#a5afbd;margin-top:5px}
+.version{font-size:10px;color:#a9dff5;border:1px solid #9cdef533;padding:6px 9px;border-radius:20px}
+.card{border:1px solid #ffffff1c;border-radius:25px;padding:18px;background:linear-gradient(145deg,#272e3bef,#10151df2);box-shadow:0 16px 42px #0005;margin:13px 0;animation:glow 8s ease-in-out infinite}
+.aim-layout{display:grid;grid-template-columns:.92fr 1.08fr;gap:15px}
+.body-box{border:1px solid #80dfff55;border-radius:22px;min-height:285px;background:radial-gradient(ellipse at center,#8adfff20,transparent 70%),#0d1118;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.body-box:before,.body-box:after{content:"";position:absolute;border:1px dashed #8bdfff55;border-radius:50%;width:170px;height:230px;animation:spin 12s linear infinite}
+.body-box:after{width:135px;height:195px;animation-direction:reverse;animation-duration:17s}
+.skeleton{width:150px;height:218px;z-index:1;filter:drop-shadow(0 0 8px #9ce6ff70);animation:float 4s ease-in-out infinite}
+.body-caption{font-size:12px;letter-spacing:2px;color:#d9f5ff;margin-top:5px;z-index:2}
+.sliders{display:flex;flex-direction:column;justify-content:space-around;gap:12px;padding:3px 0}
+.range-head{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#d8dce4}
+.range-head output{color:#f7fbff;font-size:13px}
+.range{width:100%;height:5px;accent-color:#c5edff;margin-top:11px}
+.section-title{font-size:16px;font-weight:850}
+.desc{font-size:12px;color:#a6adba;margin:6px 0 16px}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0}
+.toggle-label{font-size:13px;font-weight:750}
+.state{font-size:11px;color:#9ca6b5;margin-left:7px}
+.switch{appearance:none;width:49px;height:28px;border-radius:30px;background:#454a55;position:relative;flex:none;transition:.2s}
+.switch:before{content:"";position:absolute;width:20px;height:20px;left:4px;top:4px;border-radius:50%;background:#fff;transition:.2s}
+.switch:checked{background:#dceef7}
+.switch:checked:before{transform:translateX(21px);background:#17212a}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:4px;border-radius:14px;background:#0d1016;border:1px solid #ffffff12}
+.level{border:0;border-radius:11px;background:transparent;color:#8f98a7;padding:11px 2px;font-size:11px}
+.level.active{background:#343d49;color:#f5faff}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{padding:15px;border-radius:17px;background:#0c1017;border:1px solid #ffffff13}
+.metric strong{font-size:24px}
+.metric small{display:block;color:#9da7b4;font-size:11px;margin-top:4px}
+.actions{display:flex;gap:10px;margin-top:16px}
+.actions .primary{flex:1}
+.reset{width:55px;border-radius:16px;border:1px solid #ffffff20;background:#e9edf1;color:#101318;font-size:22px}
+.footer{text-align:center;color:#737d8a;font-size:10px;letter-spacing:1px;margin:20px 0 0}
+.toast{position:fixed;z-index:9;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:13px;background:#eef8ff;color:#101820;font-size:12px;font-weight:850;transition:.25s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.loading-overlay{position:fixed;inset:0;z-index:20;background:#05080ddf;backdrop-filter:blur(12px);display:grid;place-items:center;padding:22px}
+.loading-box{width:min(100%,340px);padding:30px 24px;border:1px solid #bceeff55;border-radius:27px;background:linear-gradient(145deg,#273443,#0b111b);text-align:center;box-shadow:0 0 55px #8fe5ff30;animation:pop .35s ease both;position:relative;overflow:hidden}
+.loading-ring{width:94px;height:94px;margin:0 auto 20px;border-radius:50%;border:4px solid #ffffff16;border-top-color:#e4f7ff;border-right-color:#91dfff;display:grid;place-items:center;animation:spin 1s linear infinite;box-shadow:0 0 25px #8fe5ff25}
+.loading-number{font-size:32px;font-weight:950;color:#fff;animation:float 1.5s ease-in-out infinite}
+.loading-box h2{font-size:21px;margin:0 0 8px}
+.loading-box p{font-size:12px;color:#b7c4d2;margin:0}
+.loading-bar{height:5px;border-radius:10px;background:#ffffff18;margin-top:22px;overflow:hidden}
+.loading-progress{height:100%;width:0;background:linear-gradient(90deg,#8bcde9,#fff);border-radius:10px;transition:width 1s linear}
+@media(max-width:520px){.app{padding:15px 12px 32px}.aim-layout{grid-template-columns:.92fr 1.08fr;gap:10px}.body-box{min-height:270px}.skeleton{width:130px;height:205px}.card{padding:15px}.range-head{font-size:10px}.sliders{gap:14px}}
+</style>
+</head>
+<body>
+<div class="by">BY KAIIZ</div>
+
+<div id="loginScreen" class="login-wrap">
+ <div class="login">
+  <div class="welcome-title">Chào Mừng Bạn Đến Với AimLockSuper Ver 1</div>
+  <div class="logo">AS</div>
+  <h1>AimLockSuper</h1>
+  <div class="sub">ADVANCED MOBILE PANEL · VER 1</div>
+  <div class="field"><label>TÊN ĐĂNG NHẬP</label><input id="username" placeholder="Nhập tài khoản" autocomplete="username"></div>
+  <div class="field"><label>MẬT KHẨU</label><input id="password" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password"></div>
+  <button class="primary" onclick="login()">ĐĂNG NHẬP　↗</button>
+  <div id="error" class="error"></div>
+ </div>
+</div>
+
+<div id="keyScreen" class="login-wrap hidden">
+ <div class="login">
+  <div class="logo">KEY</div>
+  <h1>Get Key của bạn</h1>
+  <div class="sub">NHẬP KEY ĐỂ MỞ BẢNG ĐIỀU KHIỂN</div>
+  <div class="field"><label>ACCESS KEY</label><input id="keyInput" placeholder="Nhập key của bạn" autocapitalize="characters"></div>
+  <button class="primary" onclick="activateKey()">KÍCH HOẠT KEY　↗</button>
+  <div id="keyError" class="error"></div>
+  <div class="footer">MỖI KEY · 1 GIỜ · 1 TRÌNH DUYỆT</div>
+ </div>
+</div>
+
+<main id="mainApp" class="app hidden">
+<header class="top">
+ <div class="brand"><div class="mini-logo">AS</div>AimLockSuper</div>
+ <button class="round" onclick="showToast('AimLockSuper · Ver 1')">•••</button>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">CONTROL CENTER / 001</div>
+ <h2>AimLockSuper</h2>
+ <div class="live"><i></i>ONLINE</div>
+</section>
+
+<nav class="tabs">
+ <button class="tab active" data-tab="Aim" onclick="switchTab(this)"><span>⌖</span>AIM PANEL</button>
+ <button class="tab" data-tab="Shader" onclick="switchTab(this)"><span>◈</span>SHADER</button>
+ <button class="tab" data-tab="Chams" onclick="switchTab(this)"><span>◎</span>CHAMS</button>
+</nav>
+
+<div class="title-row">
+ <div><h3 id="pageTitle">Aim Control</h3><div class="muted">Tuỳ chỉnh bảng điều khiển</div></div>
+ <div class="version">VER 1.0</div>
+</div>
+
+<section id="Aim" class="tabpage">
+ <div class="card">
+  <div class="aim-layout">
+   <div class="body-box">
+    <svg class="skeleton" viewBox="0 0 160 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+     <g stroke="#C8EFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="80" cy="24" r="15"/>
+      <path d="M72 39 L72 49 L88 49 L88 39 M80 49 L80 65"/>
+      <path d="M55 59 Q80 50 105 59 L112 112 Q110 128 96 130 L64 130 Q50 128 48 112 Z"/>
+      <path d="M55 65 L35 82 L25 127 M105 65 L125 82 L135 127"/>
+      <path d="M25 127 L20 143 M135 127 L140 143"/>
+      <path d="M64 130 L58 172 L53 216 M96 130 L102 172 L107 216"/>
+      <path d="M58 172 L80 177 L102 172 M53 216 L42 222 L61 222 M107 216 L99 222 L118 222"/>
+      <path d="M65 58 L80 65 L95 58 M80 65 L80 126 M64 83 L96 83 M64 105 L96 105"/>
+      <path d="M48 112 L64 130 L80 126 L96 130 L112 112"/>
+     </g>
+     <g fill="#C8EFFF"><circle cx="20" cy="145" r="4"/><circle cx="140" cy="145" r="4"/><circle cx="80" cy="65" r="3"/></g>
+    </svg>
+    <div class="body-caption">SKELETON VIEW</div>
+   </div>
+
+   <div class="sliders">
+    <div><div class="range-head"><span>DRAG CONTROL</span><output id="v1">0%</output></div><input class="range" type="range" min="0" max="100" value="0" oninput="setVal('v1',this.value)"></div>
+    <div><div class="range-head"><span>CHECK LEVEL</span><output id="v2">0%</output></div><input class="range" type="range" min="0" max="100" value="0" oninput="setVal('v2',this.value)"></div>
+    <div><div class="range-head"><span>AIMLOCK</span><output id="v3">0%</output></div><input class="range" type="range" min="0" max="100" value="0" oninput="setVal('v3',this.value)"></div>
+    <div><div class="range-head"><span>BELLY</span><output id="v4">0%</output></div><input class="range" type="range" min="0" max="100" value="0" oninput="setVal('v4',this.value)"></div>
+    <div><div class="range-head"><span>MAGIC</span><output id="v5">0%</output></div><input class="range" type="range" min="0" max="100" value="0" oninput="setVal('v5',this.value)"></div>
+    <div><div class="range-head"><span>DEFAULT</span><output id="v6">0%</output></div><input class="range" type="range" min="0" max="100" value="0" oninput="setVal('v6',this.value)"></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="section-title">Anten / Định vị</div>
+  <p class="desc">Tuỳ chỉnh trạng thái trong bảng điều khiển.</p>
+  <div class="toggle-row"><div class="toggle-label">Bật anten <span class="state" id="antenState">đang tắt</span></div><input class="switch" type="checkbox" onchange="toggleState(this,'antenState')"></div>
+  <div class="levels">
+   <button class="level">NHẸ</button><button class="level">VỪA</button><button class="level">MẠNH</button><button class="level active">MAX</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="section-title">Thông số hệ thống</div>
+  <p class="desc">Trạng thái các thiết lập hiện tại.</p>
+  <div class="grid-two">
+   <div class="metric"><strong>81</strong><small>Độ nhạy mẫu</small></div>
+   <div class="metric"><strong id="stat2">0%</strong><small>Mức tuỳ chỉnh</small></div>
+  </div>
+ </div>
+</section>
+
+<section id="Shader" class="tabpage hidden">
+ <div class="card">
+  <div class="section-title">Shader Effects</div>
+  <p class="desc">Điều chỉnh hiệu ứng giao diện.</p>
+  <div class="toggle-row"><div class="toggle-label">Glow Effect</div><input class="switch" type="checkbox" checked></div>
+  <div class="range-head"><span>ĐỘ SÁNG</span><output id="shaderVal">0%</output></div>
+  <input class="range" type="range" min="0" max="100" value="0" oninput="setVal('shaderVal',this.value)">
+  <div class="toggle-row"><div class="toggle-label">Glass Background</div><input class="switch" type="checkbox" checked></div>
+  <div class="toggle-row"><div class="toggle-label">Star Particles</div><input class="switch" type="checkbox" checked></div>
+ </div>
+</section>
+
+<section id="Chams" class="tabpage hidden">
+ <div class="card">
+  <div class="section-title">Chams Display</div>
+  <p class="desc">Tuỳ chọn hiệu ứng giao diện.</p>
+  <div class="toggle-row"><div class="toggle-label">Hiệu ứng viền</div><input class="switch" type="checkbox"></div>
+  <div class="toggle-row"><div class="toggle-label">Điểm sáng chuyển động</div><input class="switch" type="checkbox" checked></div>
+  <div class="range-head"><span>CƯỜNG ĐỘ</span><output id="chamsVal">0%</output></div>
+  <input class="range" type="range" min="0" max="100" value="0" oninput="setVal('chamsVal',this.value)">
+ </div>
+</section>
+
+<div class="actions">
+ <button class="primary" onclick="activate()">✦　KHỞI TẠO CẤU HÌNH</button>
+ <button class="reset" onclick="resetAll()">↻</button>
+</div>
+<div class="footer">AIMLOCKSUPER · VER 1 · BY KAIIZ</div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div id="loadingOverlay" class="loading-overlay hidden" aria-live="polite">
+ <div class="loading-box">
+  <div class="loading-ring"><div class="loading-number" id="countdown">5</div></div>
+  <h2 id="loadingTitle">ĐANG KHỞI TẠO</h2>
+  <p id="loadingText">Vui lòng chờ trong giây lát...</p>
+  <div class="loading-bar"><div class="loading-progress" id="loadingProgress"></div></div>
+ </div>
+</div>
+
+<script>
+const KEYS=[
+"KAI1-A7Q9-M2XP","KAI2-B8R4-N6TZ","KAI3-C5W1-P9LK","KAI4-D3Y8-Q2MN",
+"KAI5-E6H2-R7VC","KAI6-F9J4-S1XB","KAI7-G2K8-T5WD","KAI8-H4M6-U9ZE",
+"KAI9-J7N3-V2AF","KAI10-K5P9-W8BG","KAI11-L1Q6-X4CH","KAI12-M8R2-Y7DJ",
+"KAI13-N4S5-Z9EK","KAI14-P6T1-A3FL","KAI15-Q9U7-B5GM","KAI16-R2V4-C8HN",
+"KAI17-S5W9-D1JP","KAI18-T8X3-E6KQ","KAI19-U1Y6-F4LR","KAI20-V7Z2-G9MS"
+];
+
+const DEVICE_KEY='als_device_v1';
+const USED_KEY='als_used_v1';
+const ACTIVE_KEY='als_active_v1';
+
+function deviceId(){
+ let id=localStorage.getItem(DEVICE_KEY);
+ if(!id){
+  id='DEV-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');
+  localStorage.setItem(DEVICE_KEY,id);
+ }
+ return id;
+}
+
+function login(){
+ const u=document.getElementById('username').value.trim();
+ const p=document.getElementById('password').value;
+ if(u==='kai'&&p==='123'){
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('keyScreen').classList.remove('hidden');
+ }else{
+  document.getElementById('error').textContent='Sai tài khoản hoặc mật khẩu!';
+ }
+}
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){
+  if(!document.getElementById('loginScreen').classList.contains('hidden'))login();
+  else if(!document.getElementById('keyScreen').classList.contains('hidden'))activateKey();
+ }
+});
+
+function activateKey(){
+ const key=document.getElementById('keyInput').value.trim().toUpperCase();
+ const device=deviceId();
+ const used=JSON.parse(localStorage.getItem(USED_KEY)||'{}');
+ const active=JSON.parse(localStorage.getItem(ACTIVE_KEY)||'null');
+
+ if(active&&active.device===device&&active.expires>Date.now()){
+  openPanel();
+  return;
+ }
+ if(!KEYS.includes(key)){
+  document.getElementById('keyError').textContent='Key không hợp lệ!';
+  return;
+ }
+ if(used[key]){
+  document.getElementById('keyError').textContent='Key đã được sử dụng trên thiết bị khác hoặc trước đó!';
+  return;
+ }
+
+ used[key]={device,at:Date.now()};
+ localStorage.setItem(USED_KEY,JSON.stringify(used));
+ localStorage.setItem(ACTIVE_KEY,JSON.stringify({
+  key,device,expires:Date.now()+3600000
+ }));
+ openPanel();
+}
+
+function openPanel(){
+ document.getElementById('keyScreen').classList.add('hidden');
+ document.getElementById('mainApp').classList.remove('hidden');
+ showToast('Kích hoạt thành công · 1 giờ');
+}
+
+function checkExpiry(){
+ const a=JSON.parse(localStorage.getItem(ACTIVE_KEY)||'null');
+ if(a&&a.expires<=Date.now()){
+  localStorage.removeItem(ACTIVE_KEY);
+  document.getElementById('mainApp').classList.add('hidden');
+  document.getElementById('keyScreen').classList.remove('hidden');
+  document.getElementById('keyError').textContent='Key đã hết hạn. Vui lòng dùng key mới.';
+ }
+}
+setInterval(checkExpiry,1000);
+
+function switchTab(btn){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');
+ document.querySelectorAll('.tabpage').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(btn.dataset.tab).classList.remove('hidden');
+ document.getElementById('pageTitle').textContent=btn.dataset.tab==='Aim'?'Aim Control':btn.dataset.tab+' Effects';
+}
+
+function setVal(id,v){
+ document.getElementById(id).textContent=v+'%';
+ if(id==='v3')document.getElementById('stat2').textContent=v+'%';
+}
+
+function toggleState(el,id){
+ const x=document.getElementById(id);
+ if(x)x.textContent=el.checked?'đang bật':'đang tắt';
+}
+
+document.querySelectorAll('.levels').forEach(g=>
+ g.querySelectorAll('.level').forEach(b=>
+  b.addEventListener('click',()=>{
+   g.querySelectorAll('.level').forEach(x=>x.classList.remove('active'));
+   b.classList.add('active');
+  })
+ )
+);
+
+function showToast(m){
+ const t=document.getElementById('toast');
+ t.textContent=m;
+ t.classList.add('show');
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+function activate(){
+ const btn=document.querySelector('.actions .primary');
+ if(btn.disabled)return;
+
+ btn.disabled=true;
+ btn.style.opacity='.65';
+
+ const overlay=document.getElementById('loadingOverlay');
+ const number=document.getElementById('countdown');
+ const title=document.getElementById('loadingTitle');
+ const message=document.getElementById('loadingText');
+ const progress=document.getElementById('loadingProgress');
+
+ let remaining=5;
+ overlay.classList.remove('hidden');
+ title.textContent='ĐANG KHỞI TẠO';
+ message.textContent='Vui lòng chờ trong giây lát...';
+ number.textContent=remaining;
+ progress.style.width='0%';
+
+ const timer=setInterval(()=>{
+  remaining--;
+  number.textContent=remaining;
+  progress.style.width=((5-remaining)*20)+'%';
+
+  if(remaining<=0){
+   clearInterval(timer);
+   title.textContent='KÍCH HOẠT THÀNH CÔNG';
+   message.textContent='Cấu hình đã sẵn sàng!';
+   number.textContent='✓';
+   progress.style.width='100%';
+
+   setTimeout(()=>{
+    overlay.classList.add('hidden');
+    btn.disabled=false;
+    btn.style.opacity='1';
+    showToast('Đã kích hoạt thành công!');
+   },1100);
+  }
+ },1000);
+}
+
+function resetAll(){
+ document.querySelectorAll('input[type=range]').forEach(x=>{
+  x.value=0;
+  x.dispatchEvent(new Event('input'));
+ });
+ document.querySelectorAll('.switch').forEach(x=>x.checked=x.defaultChecked);
+ document.getElementById('antenState').textContent='đang tắt';
+ showToast('Đã đặt lại thông số');
+}
+</script>
+</body>
+</html>
